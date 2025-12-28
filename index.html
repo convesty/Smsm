@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wishes Orbit | 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Quicksand:wght@400;500&display=swap');
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: #050505;
+    color: white;
+    font-family: 'Quicksand', sans-serif;
+    margin: 0;
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  /* عنوان اللعبة */
+  h1 {
+    font-family: 'Cinzel', serif;
+    color: #ffd700;
+    margin-bottom: 15px;
+    font-size: 24px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+  }
+
+  /* حاوية المتاهة */
+  #maze-container {
+    position: relative;
+    width: 340px;
+    height: 340px;
+    background: #0a0a0a;
+    border: 1px solid #222;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(0,0,0,1);
+  }
+
+  /* الجدران البرغندي النابضة */
+  .wall {
+    position: absolute;
+    background: #800020;
+    border-radius: 8px;
+    box-shadow: 0 0 15px #800020;
+    animation: glowPulse 2s infinite alternate;
+  }
+
+  @keyframes glowPulse {
+    from { opacity: 0.5; box-shadow: 0 0 5px #800020; }
+    to { opacity: 1; box-shadow: 0 0 20px #ff0040; }
+  }
+
+  /* النجمة */
+  #star {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    background: #ffd700;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    filter: drop-shadow(0 0 12px gold);
+    z-index: 10;
+    transition: all 0.15s ease-out;
+  }
+
+  /* الهدف (بوابة 2026) */
+  #portal {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background: radial-gradient(circle, #ffd700, #b8860b);
+    border-radius: 50%;
+    box-shadow: 0 0 25px #ffd700;
+    animation: portalGrow 1.5s infinite alternate;
+  }
+
+  @keyframes portalGrow {
+    from { transform: scale(0.85); opacity: 0.7; } 
+    to { transform: scale(1.1); opacity: 1; }
+  }
+
+  /* التحكم */
+  #controls {
+    display: grid;
+    grid-template-columns: repeat(3, 70px);
+    gap: 15px;
+    margin-top: 30px;
+  }
+
+  .btn {
+    width: 70px;
+    height: 55px;
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 15px;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+  }
+
+  .btn:active { background: #800020; transform: scale(0.9); }
+
+  /* شاشة الرسالة النهائية */
+  #final-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #020617;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 30px;
+    text-align: center;
+    animation: fadeIn 1.2s forwards;
+  }
+
+  .message-box {
+    max-width: 450px;
+    font-size: 19px;
+    line-height: 1.8;
+    color: #cbd5e1;
+    font-style: italic; /* لجعل النص مائل كما في طلبك */
+  }
+
+  .name-highlight {
+    color: #ffd700;
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    display: block;
+    margin-top: 25px;
+    letter-spacing: 2px;
+    font-style: normal;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+</style>
+</head>
+<body>
+
+<h1>WISHES ORBIT</h1>
+
+<div id="maze-container">
+  <div id="star"></div>
+  <div id="portal"></div>
+</div>
+
+<div id="controls">
+  <div style="grid-column: 2"><button class="btn" onclick="move(0, -40)">↑</button></div>
+  <button class="btn" onclick="move(-40, 0)">←</button>
+  <button class="btn" onclick="move(0, 40)">↓</button>
+  <button class="btn" onclick="move(40, 0)">→</button>
+</div>
+
+<div id="final-screen">
+  <div class="message-box">
+    "I wanted to welcome 2026 with this message, to thank you for all the beautiful moments we’ve shared. <br><br>
+    I know 2025 was full of challenges and wasn’t always kind to you; it might have taken a lot of your energy and patience. <br><br>
+    That’s why I wanted us to open the 2026 chapter with a different kind of memory, so I created this simple game to be the first thing you start your new year with. <br><br>
+    I wish you a happy year—one that makes up for everything you’ve been through and brings you all the peace you wish for."
+    <span class="name-highlight">A year as kind as your soul, Samia. 🌷🤍</span>
+    <br>
+    <button onclick="location.reload()" style="background:none; border:1px solid #334155; color:#64748b; padding:8px 20px; cursor:pointer; border-radius:20px; margin-top: 30px; font-family: 'Quicksand';">Restart Journey</button>
+  </div>
+</div>
+
+<script>
+const star = document.getElementById('star');
+const portal = document.getElementById('portal');
+const container = document.getElementById('maze-container');
+const finalScreen = document.getElementById('final-screen');
+
+let starPos = { x: 15, y: 15 };
+const portalPos = { x: 290, y: 290 };
+
+// تصميم المتاهة المفتوحة [x, y, width, height]
+const walls = [
+  [80, 0, 15, 120],    // جدار علوي
+  [0, 180, 150, 15],   // جدار أوسط يسار
+  [230, 0, 15, 200],   // جدار أيمن طويل
+  [80, 260, 15, 80],   // جدار سفلي
+  [160, 260, 180, 15], // جدار ما قبل النهاية
+  [230, 100, 110, 15]  // جدار أيمن أوسط
+];
+
+walls.forEach(w => {
+  const wall = document.createElement('div');
+  wall.className = 'wall';
+  wall.style.left = w[0] + 'px';
+  wall.style.top = w[1] + 'px';
+  wall.style.width = w[2] + 'px';
+  wall.style.height = w[3] + 'px';
+  container.appendChild(wall);
+});
+
+function draw() {
+  star.style.left = starPos.x + 'px';
+  star.style.top = starPos.y + 'px';
+  portal.style.left = portalPos.x + 'px';
+  portal.style.top = portalPos.y + 'px';
+}
+
+function move(dx, dy) {
+  const nx = starPos.x + dx;
+  const ny = starPos.y + dy;
+
+  // حدود اللوحة
+  if (nx < 5 || nx > 310 || ny < 5 || ny > 310) return;
+
+  // فحص التصادم
+  const hit = walls.some(w => {
+    return nx < w[0] + w[2] && nx + 26 > w[0] &&
+           ny < w[1] + w[3] && ny + 26 > w[1];
+  });
+
+  if (!hit) {
+    starPos.x = nx;
+    starPos.y = ny;
+    draw();
+  }
+
+  // فحص الوصول (تم زيادة مسافة التحسس قليلاً للسهولة)
+  const dist = Math.hypot(starPos.x - portalPos.x, starPos.y - portalPos.y);
+  if (dist < 35) {
+    setTimeout(() => { finalScreen.style.display = 'flex'; }, 400);
+  }
+}
+
+// دعم لوحة المفاتيح
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowUp') move(0, -40);
+  if (e.key === 'ArrowDown') move(0, 40);
+  if (e.key === 'ArrowLeft') move(-40, 0);
+  if (e.key === 'ArrowRight') move(40, 0);
+});
+
+draw();
+</script>
+
+</body>
+</html>
